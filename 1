@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Valentine Teddy 🧸💖</title>
+
+    <style>
+        body {
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background-color: #ffe6f0;
+            text-align: center;
+        }
+
+        .teddy {
+            font-size: 100px;
+            transition: transform 0.3s;
+        }
+
+        .cry {
+            animation: shake 0.5s infinite;
+        }
+
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            50% { transform: translateX(5px); }
+            75% { transform: translateX(-5px); }
+            100% { transform: translateX(0); }
+        }
+
+        h1 {
+            margin: 20px 0;
+            color: #d63384;
+        }
+
+        .buttons {
+            position: relative;
+            width: 300px;
+            height: 200px;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+        }
+
+        #noBtn {
+            background-color: #adb5bd;
+            color: white;
+            position: absolute;
+        }
+
+        .kiss {
+            position: absolute;
+            font-size: 30px;
+            animation: fly 1.5s forwards;
+        }
+
+        @keyframes fly {
+            0% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-150px);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- TEDDY -->
+    <div id="teddy" class="teddy">🧸😊</div>
+
+    <h1>Will you be my Valentine? 💘</h1>
+
+    <div class="buttons">
+        <button id="yesBtn">Yes ❤️</button>
+        <button id="noBtn">No 💔</button>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById("noBtn");
+        const yesBtn = document.getElementById("yesBtn");
+        const teddy = document.getElementById("teddy");
+
+        // NO button behavior
+        noBtn.addEventListener("mouseover", () => {
+            const maxX = 230;
+            const maxY = 150;
+
+            noBtn.style.left = Math.random() * maxX + "px";
+            noBtn.style.top = Math.random() * maxY + "px";
+
+            teddy.innerHTML = "🧸😢";
+            teddy.classList.add("cry");
+        });
+
+        // YES button behavior
+        yesBtn.addEventListener("click", () => {
+            teddy.innerHTML = "🧸😍";
+            teddy.classList.remove("cry");
+
+            const kiss = document.createElement("div");
+            kiss.className = "kiss";
+            kiss.innerHTML = "💋";
+            document.body.appendChild(kiss);
+
+            kiss.style.left = "50%";
+            kiss.style.top = "60%";
+
+            setTimeout(() => {
+                document.body.innerHTML = `
+                    <h1>Yayyy! 💖🥰</h1>
+                    <div style="font-size:100px;">🧸😘</div>
+                    <h2>Happy Valentine’s Day! 🌹</h2>
+                `;
+            }, 1500);
+        });
+    </script>
+
+</body>
+</html>
